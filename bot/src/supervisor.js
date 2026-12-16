@@ -71,14 +71,23 @@ function startEngine({
       });
     } catch (error) {
       child = null;
+
       scheduleRestart(
         `impossible de lancer Python : ${error.message}`,
         started
       );
+
       return;
     }
 
     child = processChild;
+
+    // Confirmation du lancement effectif du processus.
+    processChild.once('spawn', () => {
+      log.log?.(
+        `Python lancé (PID=${processChild.pid}, cwd=${cwd})`
+      );
+    });
 
     let failureHandled = false;
 
@@ -86,7 +95,9 @@ function startEngine({
       if (failureHandled) return;
       failureHandled = true;
 
-      if (child === processChild) child = null;
+      if (child === processChild) {
+        child = null;
+      }
 
       scheduleRestart(
         `erreur de lancement Python : ${error.message}`,
@@ -98,7 +109,9 @@ function startEngine({
       if (failureHandled) return;
       failureHandled = true;
 
-      if (child === processChild) child = null;
+      if (child === processChild) {
+        child = null;
+      }
 
       if (stopping) return;
 
