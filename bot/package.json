@@ -1,0 +1,13 @@
+{
+  "name": "hsa-predict-bot",
+  "version": "1.0.0",
+  "description": "HSA PREDICT — interface Telegram (aucun calcul sportif : tout est dans le moteur Python)",
+  "main": "src/index.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  }
+}

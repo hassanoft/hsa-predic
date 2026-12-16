@@ -1,0 +1,27 @@
+# Blueprint Render — HSA PREDICT
+# Un « Background Worker » (pas de port public) : le bot fait du long polling vers Telegram et
+# lance lui-même le moteur Python sur 127.0.0.1. Le disque persistant garde la base SQLite.
+# ⚠ Un disque persistant exige une instance payante (pas le plan gratuit) — vérifie les tarifs actuels sur render.com.
+services:
+  - type: worker
+    name: hsa-predict
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: frankfurt
+    plan: starter
+    autoDeploy: true
+    disk:
+      name: hsa-predict-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false            # à saisir dans le tableau de bord Render (jamais dans Git)
+      - key: GROQ_API_KEY
+        sync: false            # idem ; sans clé, le modèle statistique fonctionne seul
+      - key: INTERNAL_API_TOKEN
+        generateValue: true    # secret partagé bot <-> moteur, généré par Render
+      - key: DB_PATH
+        value: /data/hsa_predict.sqlite3
+      - key: SESSION_TTL_MINUTES
+        value: "60"

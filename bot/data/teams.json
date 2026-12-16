@@ -1,0 +1,27 @@
+{
+  "_LIRE_MOI": "Listes de clubs LOCALES, modifiées À LA MAIN (aucune API Football). Les listes ci-dessous correspondent à la saison 2025-2026 telle que connue lors de la création du projet : elles NE SONT PAS À JOUR pour la saison en cours (promotions / relégations). Remplace-les, mets à jour \"season\", puis passe \"verified\" à true une fois vérifié. Garde les identifiants des championnats (id) tels quels. Pas de doublons ; l'ordre est l'ordre d'affichage.",
+  "season": "2025-2026",
+  "verified": false,
+  "leagues": [
+    {
+      "id": "premier_league", "name": "Premier League", "country": "Angleterre",
+      "teams": ["Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton", "Burnley", "Chelsea", "Crystal Palace", "Everton", "Fulham", "Leeds United", "Liverpool", "Manchester City", "Manchester United", "Newcastle United", "Nottingham Forest", "Sunderland", "Tottenham", "West Ham", "Wolverhampton"]
+    },
+    {
+      "id": "la_liga", "name": "La Liga", "country": "Espagne",
+      "teams": ["Alavés", "Athletic Club", "Atlético Madrid", "Barcelone", "Celta Vigo", "Elche", "Espanyol", "Getafe", "Gérone", "Levante", "Majorque", "Osasuna", "Real Oviedo", "Rayo Vallecano", "Real Betis", "Real Madrid", "Real Sociedad", "Séville", "Valence", "Villarreal"]
+    },
+    {
+      "id": "bundesliga", "name": "Bundesliga", "country": "Allemagne",
+      "teams": ["Augsbourg", "Union Berlin", "Bayern Munich", "Borussia Dortmund", "Mönchengladbach", "Eintracht Francfort", "Fribourg", "Hambourg", "Heidenheim", "Hoffenheim", "Cologne", "Bayer Leverkusen", "Mayence", "RB Leipzig", "St. Pauli", "Stuttgart", "Werder Brême", "Wolfsburg"]
+    },
+    {
+      "id": "serie_a", "name": "Serie A", "country": "Italie",
+      "teams": ["Atalanta", "Bologne", "Cagliari", "Côme", "Crémone", "Fiorentina", "Gênes", "Hellas Vérone", "Inter", "Juventus", "Lazio", "Lecce", "Milan AC", "Naples", "Parme", "Pise", "Roma", "Sassuolo", "Torino", "Udinese"]
+    },
+    {
+      "id": "ligue_1", "name": "Ligue 1", "country": "France",
+      "teams": ["Angers", "Auxerre", "Brest", "Le Havre", "Lens", "Lille", "Lorient", "Lyon", "Marseille", "Metz", "Monaco", "Nantes", "Nice", "Paris FC", "PSG", "Rennes", "Strasbourg", "Toulouse"]
+    }
+  ]
+}
