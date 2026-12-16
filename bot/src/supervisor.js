@@ -34,7 +34,7 @@ function startEngine({
         '--port',
         String(port),
         '--log-level',
-        'warning',
+        'info',
       ];
 
   function scheduleRestart(message, started) {
